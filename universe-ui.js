@@ -1,4 +1,105 @@
 (() => {
+  // Compact homepage: paused world content remains in the source, but its
+  // controller and WebGL scene must not initialize while the module is hidden.
+  if (document.querySelector('#worlds')?.hidden) {
+    const home=document.querySelector('#home');
+    const links=[...document.querySelectorAll('.nav-links a:not([hidden])')];
+    const visibleSections=[...document.querySelectorAll('main > [id]:not([hidden])')];
+    let frame=0, nekoTimer=0;
+    function syncNavigation(){
+      frame=0;
+      const edge=Math.max(116,innerHeight*.3);
+      const current=scrollY+innerHeight>=document.documentElement.scrollHeight-4
+        ?visibleSections.at(-1)
+        :visibleSections.filter(section=>section.getBoundingClientRect().top<=edge).at(-1)||home;
+      const id=['now','playground'].includes(current.id)?'about':current.id;
+      links.forEach(link=>{
+        if(link.hash==='#'+id)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    function redirectPausedHash(){
+      const hash=location.hash;
+      let target;
+      try { target=document.getElementById(decodeURIComponent(hash.slice(1))); } catch {}
+      if(!hash.startsWith('#focus-')&&!target?.closest('[hidden]'))return;
+      const destination=target?.closest('#projects')?'projects':'home';
+      history.replaceState(null,'','#'+destination);
+      requestAnimationFrame(()=>document.getElementById(destination).scrollIntoView({block:'start'}));
+    }
+    window.addEventListener('hashchange',redirectPausedHash);
+    function queueNavigation(){
+      if(!frame)frame=requestAnimationFrame(syncNavigation);
+    }
+    window.addEventListener('scroll',queueNavigation,{passive:true});
+    window.addEventListener('resize',queueNavigation,{passive:true});
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        for(const {target,isIntersecting} of entries){
+          if(!isIntersecting)continue;
+          target.classList.add('is-entered');
+          observer.unobserve(target);
+        }
+      },{threshold:.1});
+      document.querySelectorAll('.section-heading,.project-card').forEach(el=>{
+        if(!el.closest('[hidden]'))observer.observe(el);
+      });
+    }
+    window.addEventListener('yubai:neko-found',()=>{
+      const terminal=document.querySelector('#playground');
+      terminal?.classList.add('neko-signal');
+      clearTimeout(nekoTimer);
+      nekoTimer=setTimeout(()=>terminal?.classList.remove('neko-signal'),700);
+    });
+    const roommates=document.querySelector('#hero-roommates');
+    if(roommates){
+      const nodes=[...roommates.querySelectorAll('.hero-roommate-node')];
+      const preference=matchMedia('(prefers-reduced-motion: reduce)');
+      let inView=true, gatheredTimer=0;
+      function syncMotion(){
+        roommates.classList.toggle('is-motion-paused',preference.matches||document.hidden||!inView);
+      }
+      function clearGathered(){
+        clearTimeout(gatheredTimer);
+        roommates.classList.remove('is-gathered');
+      }
+      function selectSpeaker(id){
+        nodes.forEach(node=>{
+          const selected=node.dataset.roommate===id;
+          node.classList.toggle('is-speaking',selected);
+          node.querySelector('button').setAttribute('aria-pressed',String(selected));
+        });
+      }
+      nodes.forEach(node=>{
+        const button=node.querySelector('button');
+        button.disabled=false;
+        button.addEventListener('click',()=>{
+          window.dispatchEvent(new CustomEvent('yubai:roommate-request',{detail:{id:node.dataset.roommate}}));
+        });
+      });
+      window.addEventListener('yubai:roommate',({detail})=>{
+        if(detail?.id&&nodes.some(node=>node.dataset.roommate===detail.id)){
+          clearGathered();
+          selectSpeaker(detail.id);
+        }
+      });
+      window.addEventListener('yubai:roommates-chat-start',()=>{
+        clearGathered();
+        selectSpeaker('');
+        roommates.classList.add('is-gathered');
+        gatheredTimer=setTimeout(clearGathered,1800);
+      });
+      preference.addEventListener('change',syncMotion);
+      document.addEventListener('visibilitychange',syncMotion);
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncMotion();}).observe(roommates);
+      }
+      syncMotion();
+    }
+    redirectPausedHash();
+    syncNavigation();
+    return;
+  }
   const sky=document.querySelector('#sky'), canvas=document.querySelector('#star-map');
   const home=document.querySelector('#home'), map=document.querySelector('#universe');
   const labels=new Map([...map.querySelectorAll('[data-world]')].map(link=>[link.dataset.world,link]));
@@ -250,7 +351,7 @@
     shiftJournal();
     const edge=Math.max(116,innerHeight*.3);
     const current=scrollY+innerHeight>=document.documentElement.scrollHeight-4?sections[sections.length-1]:sections.filter(el=>el.getBoundingClientRect().top<=edge).pop()||home;
-    const sectionId=current.id==='now'?'writing':current.id==='playground'?'about':current.id;
+    const sectionId=['now','playground'].includes(current.id)?'about':current.id;
     nav.forEach(link=>{
       if(link.hash==='#'+sectionId){if(!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location');}
       else link.removeAttribute('aria-current');

@@ -11,11 +11,11 @@ function load(random){
   return runInNewContext(source+'\nroommateDialogue;', {Math:math});
 }
 
-test('each roommate has two distinct pools of twenty or more short lines',()=>{
+test('each roommate has expanded distinct pools of short lines',()=>{
   const dialogue=load(0);
   for(const [id,character] of Object.entries(dialogue.characters)){
     for(const kind of ['greetings','replies']){
-      assert.ok(new Set(character[kind]).size>=20);
+      assert.ok(new Set(character[kind]).size>=(kind==='greetings'?32:36));
       assert.ok(character[kind].every(line=>line.length<=48));
       const first=dialogue.line(id,kind);
       assert.notEqual(dialogue.line(id,kind),first);
@@ -25,11 +25,11 @@ test('each roommate has two distinct pools of twenty or more short lines',()=>{
   }
 });
 
-test('five channels each contain three complete conversations, plus a rare random scene',()=>{
+test('five channels each contain five complete conversations, plus a rare random scene',()=>{
   const dialogue=load(0);
   const titles=new Set();
   for(const channel of Object.keys(dialogue.channels)){
-    for(const random of [1/6,1/2,5/6]){
+    for(const random of [1/10,3/10,5/10,7/10,9/10]){
       const scene=load(random).chat(channel);
       assert.equal(scene.channel,channel);
       assert.ok(scene.messages.length>=4&&scene.messages.length<=8);
@@ -39,7 +39,7 @@ test('five channels each contain three complete conversations, plus a rare rando
     }
     assert.notEqual(dialogue.chat(channel).title,dialogue.chat(channel).title);
   }
-  assert.equal(titles.size,15);
+  assert.equal(titles.size,25);
   assert.equal(dialogue.chat('constructor'),null);
   const surprise=dialogue.chat('');
   assert.equal(surprise.channel,'');

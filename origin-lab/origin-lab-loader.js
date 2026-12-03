@@ -1,6 +1,6 @@
 (() => {
   const lab = document.querySelector('#origin-lab');
-  if (!lab || location.protocol === 'file:' || !('IntersectionObserver' in window)) return;
+  if (!lab || lab.closest('[hidden]') || location.protocol === 'file:' || !('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

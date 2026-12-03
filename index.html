@@ -4,27 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>羽白 YUBAI · Personal Universe</title>
-  <meta name="description" content="羽白的个人宇宙。这里放着关于技术、AI、生活和创意的五个小世界。">
+  <meta name="description" content="羽白的个人主页：AI 工程、Agent 产品实践与精选作品。">
   <meta name="author" content="羽白">
   <meta name="theme-color" content="#080d15" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5.4">
   <link rel="stylesheet" href="origin-lab/origin-lab.css">
-  <link rel="icon" href="public/yubai-mark.svg" type="image/svg+xml">
-  <link rel="icon" href="public/yubai-mark-32.png" type="image/png" sizes="32x32">
-  <link rel="shortcut icon" href="public/yubai-mark-32.png" type="image/png">
-  <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
+  <link rel="icon" href="public/yubai-monogram-32.png" type="image/png" sizes="32x32">
+  <link rel="shortcut icon" href="public/yubai-monogram-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="public/yubai-touch-icon.png">
   <link rel="canonical" href="https://lemon-neko.github.io/">
-  <script src="roommate-dialogue.js" defer></script>
-  <script src="terminal.js" defer></script>
-  <script src="universe-ui.js" defer></script>
-  <script src="origin-lab/origin-lab-loader.js" defer></script>
+  <script src="roommate-dialogue.js?v=3.6" defer></script>
+  <script src="roommate-rig.js?v=4.8" defer></script>
+  <script src="terminal-linux.js?v=2.1" defer></script>
+  <script src="terminal.js?v=5.0" defer></script>
+  <script src="universe-ui.js?v=4.8" defer></script>
+  <script src="roommate-roaming.js?v=5.0" defer></script>
+  <script src="origin-lab/origin-lab-loader.js?v=3.1" defer></script>
 
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://lemon-neko.github.io/">
   <meta property="og:title" content="羽白 YUBAI · Personal Universe">
-  <meta property="og:description" content="Enough abstraction makes it concrete. 羽白的五个小世界，关于技术、AI、人生、观察和创意。">
+  <meta property="og:description" content="Enough abstraction makes it concrete. 羽白的个人主页，关于 AI 工程、产品实践与创造。">
   <meta property="og:image" content="https://lemon-neko.github.io/public/universe-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +34,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="羽白 YUBAI · Personal Universe">
-  <meta name="twitter:description" content="Enough abstraction makes it concrete. 羽白的五个小世界，关于技术、AI、人生、观察和创意。">
+  <meta name="twitter:description" content="Enough abstraction makes it concrete. 羽白的个人主页，关于 AI 工程、产品实践与创造。">
   <meta name="twitter:image" content="https://lemon-neko.github.io/public/universe-share.jpg">
 
   <script type="application/ld+json">
@@ -43,7 +45,7 @@
     "url": "https://lemon-neko.github.io/",
     "image": "https://lemon-neko.github.io/public/pic.jpg",
     "jobTitle": "AI Engineer",
-    "description": "羽白的个人宇宙，记录技术、AI、生活和创意。",
+    "description": "羽白的个人主页，记录 AI 工程、产品实践与创造。",
     "sameAs": [
       "https://github.com/lemon-neko"
     ]
@@ -66,10 +68,10 @@
 
   <nav class="site-nav" aria-label="主导航">
     <div class="nav-inner">
-      <a class="nav-brand" href="#home" aria-label="羽白，返回首页"><img src="public/yubai-mark.svg" alt="" width="28" height="28">羽白 <span>YUBAI</span></a>
+      <a class="nav-brand" href="#home" aria-label="羽白，返回首页"><img class="nav-mark" src="public/yubai-monogram.png" alt="" width="34" height="34">羽白 <span lang="en">YUBAI</span></a>
       <div class="nav-links">
-        <a href="#home" aria-current="location">Universe</a><a href="#worlds">Worlds</a><a href="#projects">Work</a>
-        <a href="#writing">Notes</a><a href="#about">About</a><a href="#connect">Connect</a>
+        <a href="#home" aria-current="location">首页</a><a href="#projects">作品</a><a href="#writing" hidden>笔记</a>
+        <a href="#worlds" hidden>宇宙</a><a href="#about">关于</a><a href="#connect">联系</a>
       </div>
       <a class="nav-github" href="https://github.com/lemon-neko" aria-label="GitHub @lemon-neko">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.94.1-.72.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.11-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.7.12 2.98.72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
@@ -77,20 +79,146 @@
     </div>
   </nav>
   <main id="main">
-    <header class="hero universe-hero" id="home">
+    <header class="hero universe-hero hero-compact" id="home">
       <div class="hero-inner">
         <div class="hero-copy" id="hero-copy">
           <h1>羽白 <span lang="en">YUBAI</span></h1>
           <p class="role">AI Engineer · Builder · Observer</p>
+          <p class="hero-lede">从 AI 基础设施到 Agent 应用，<br class="hero-linebreak">我喜欢把抽象的想法，变成能解决真实问题的产品。</p>
           <p class="hero-principle" lang="en">Enough abstraction makes it concrete.</p>
           <p class="universe-motto" lang="en">A Universe in Progress.</p>
           <div class="hero-actions">
-            <a class="primary-link" id="explore-universe" href="#world-origin">Explore My Universe <span aria-hidden="true">→</span></a>
-            <a class="secondary-link" href="#projects">View My Work</a>
+            <a class="primary-link" href="#projects">查看作品 <span aria-hidden="true">↘</span></a>
+            <a class="secondary-link" href="#about">关于我 <span aria-hidden="true">→</span></a>
+            <a class="secondary-link" id="explore-universe" href="#world-origin" hidden>探索宇宙 <span aria-hidden="true">→</span></a>
           </div>
           <a class="console-entry" href="https://github.com/lemon-neko">GitHub / @lemon-neko <span aria-hidden="true">↗</span></a>
         </div>
-        <section id="universe" class="universe-map" aria-label="探索五颗主题星球">
+        <div class="hero-roommates" id="hero-roommates">
+          <div class="hero-roommate-node" data-roommate="claude" hidden>
+            <button class="hero-roommate-button" type="button" aria-label="和 Claude 聊天" aria-pressed="false" aria-controls="terminal-output" disabled>
+              <span class="hero-roommate-art"><img src="public/roommate-claude-chibi.png" alt="" width="384" height="363" draggable="false"></span>
+              <span class="hero-roommate-label"><span aria-hidden="true"></span>Claude</span>
+            </button>
+          </div>
+          <div class="hero-roommate-node" data-roommate="gpt" hidden>
+            <button class="hero-roommate-button" type="button" aria-label="和 GPT 聊天" aria-pressed="false" aria-controls="terminal-output" disabled>
+              <span class="hero-roommate-art"><img src="public/roommate-gpt-chibi.png" alt="" width="256" height="384" draggable="false"></span>
+              <span class="hero-roommate-label"><span aria-hidden="true"></span>GPT</span>
+            </button>
+          </div>
+          <div class="hero-roommate-node" data-roommate="deepseek" hidden>
+            <button class="hero-roommate-button" type="button" aria-label="和 DeepSeek 聊天" aria-pressed="false" aria-controls="terminal-output" disabled>
+              <span class="hero-roommate-art"><img src="public/roommate-deepseek-cutout.png" alt="" width="270" height="384" draggable="false"></span>
+              <span class="hero-roommate-label"><span aria-hidden="true"></span>DeepSeek</span>
+            </button>
+          </div>
+          <section class="hero-console playground" id="playground" aria-labelledby="playground-title">
+            <div class="console-layout">
+              <div class="terminal-shell" data-terminal>
+                <div class="terminal-bar">
+                  <span class="terminal-symbol" aria-hidden="true">&gt;_</span>
+                  <h2 class="terminal-title" id="playground-title">访客终端 <span lang="en">SPACE CONSOLE</span></h2>
+                  <span class="terminal-status" lang="en">SESSION READY</span>
+                  <div class="terminal-avatars" role="group" aria-label="AI 室友在线状态">
+                    <button class="terminal-avatar" type="button" data-roommate-avatar="claude" aria-label="和 Claude 聊天" aria-controls="terminal-output" disabled>
+                      <span class="terminal-avatar-portrait"><img src="public/roommate-claude-chibi.png" alt="" draggable="false"></span>
+                    </button>
+                    <button class="terminal-avatar" type="button" data-roommate-avatar="gpt" aria-label="和 GPT 聊天" aria-controls="terminal-output" disabled>
+                      <span class="terminal-avatar-portrait"><img src="public/roommate-gpt-chibi.png" alt="" draggable="false"></span>
+                    </button>
+                    <button class="terminal-avatar" type="button" data-roommate-avatar="deepseek" aria-label="和 DeepSeek 聊天" aria-controls="terminal-output" disabled>
+                      <span class="terminal-avatar-portrait"><img src="public/roommate-deepseek-cutout.png" alt="" draggable="false"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="terminal-screen">
+                  <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
+                    <div class="terminal-entry terminal-motd">
+                      <div class="terminal-motd-header">
+                        <p class="terminal-motd-label"><span lang="en">MOTD</span> 登录公告</p>
+                        <h3 lang="en">Hello, World<span>!</span></h3>
+                        <p>欢迎来到羽白的个人空间。</p>
+                      </div>
+                      <dl class="terminal-motd-info">
+                        <dt>会话</dt><dd><code>visitor@yubai</code></dd>
+                        <dt>环境</dt><dd>浏览器模拟 <code lang="en">Shell</code>，机房就这一个标签页</dd>
+                      </dl>
+                      <ul class="terminal-motd-shortcuts" aria-label="入门命令">
+                        <li><code>ls</code> 翻翻文件</li>
+                        <li><code>help</code> 偷看说明书</li>
+                        <li><kbd>Tab</kbd> 自动补全</li>
+                      </ul>
+                      <p class="terminal-motd-note">点头像找室友聊聊。他们不收房租，但对我的代码很有意见。<span>对话使用本地剧本。</span></p>
+                    </div>
+                  </div>
+                  <form id="terminal-form" class="terminal-form">
+                    <label class="sr-only" for="terminal-input">输入终端命令</label>
+                    <span class="terminal-prompt" aria-hidden="true">visitor@yubai:~$</span>
+                    <input
+                      id="terminal-input"
+                      class="terminal-input"
+                      placeholder="输入命令…"
+                      name="command"
+                      type="text"
+                      maxlength="80"
+                      autocomplete="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      enterkeyhint="send"
+                      aria-describedby="terminal-hint"
+                    >
+                    <button class="terminal-submit" type="submit" aria-label="执行命令">
+                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5v4a2 2 0 0 1-2 2H3m3-3-3 3 3 3"/></svg>
+                    </button>
+                  </form>
+                  <p id="terminal-hint" class="sr-only">按回车执行命令，Tab 补全，连续两次 Tab 查看候选。使用上下方向键浏览历史，Esc 或 Control 加 C 取消，Control 或 Command 加 L 清屏。</p>
+                </div>
+                <div class="console-guide">
+                  <div class="console-commands" hidden aria-label="终端快捷操作">
+                    <div class="console-chat" role="group" aria-label="室友群聊">
+                      <button type="button" id="hero-roommate-summon" data-command="summon" aria-label="室友群聊，随机开聊">
+                        <span class="console-chat-mark" aria-hidden="true">✦</span>室友群聊
+                      </button>
+                      <button type="button" class="console-chat-toggle" aria-label="选择群聊话题" aria-expanded="false" aria-controls="roommate-channels">
+                        <span class="console-chat-chevron" aria-hidden="true"></span>
+                      </button>
+                      <div class="roommate-channels" id="roommate-channels" role="group" aria-labelledby="roommate-channels-title" hidden>
+                        <h3 id="roommate-channels-title">群聊话题</h3>
+                        <button type="button" data-command="chat midnight">深夜频道</button>
+                        <button type="button" data-command="chat coding">开发部日常</button>
+                        <button type="button" data-command="chat life">鱼生与人生</button>
+                        <button type="button" data-command="chat yubai">羽白观察日记</button>
+                        <button type="button" data-command="chat chaos">混沌脑洞</button>
+                      </div>
+                    </div>
+                    <button type="button" data-command="help"><code>help</code></button>
+                    <button type="button" data-command="projects"><code>projects</code></button>
+                    <button type="button" data-command="visit ventures" hidden><code>visit ventures</code></button>
+                    <button type="button" data-command="orbit" hidden><code>orbit</code></button>
+                  </div>
+                  <div class="roommates" hidden role="group" aria-labelledby="roommates-title">
+                    <h3 id="roommates-title">AI 室友</h3>
+                    <button class="roommate-card" type="button" data-command="claude" disabled>
+                      <svg viewBox="0 0 80 60" aria-hidden="true"><use href="#roommate-claude"></use></svg>
+                      <span><strong>Claude</strong><small>温柔的文学学姐，合上书才开始补刀。</small></span>
+                    </button>
+                    <button class="roommate-card" type="button" data-command="gpt" disabled>
+                      <svg viewBox="0 0 80 60" aria-hidden="true"><use href="#roommate-gpt"></use></svg>
+                      <span><strong>GPT</strong><small>每天拯救一次宇宙，顺手开两个新坑。</small></span>
+                    </button>
+                    <button class="roommate-card" type="button" data-command="deepseek" disabled>
+                      <svg viewBox="0 0 80 60" aria-hidden="true"><use href="#roommate-deepseek"></use></svg>
+                      <span><strong>DeepSeek</strong><small>蓝色大肥鱼。会摸鱼，也会救场。</small></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section id="universe" class="universe-map" aria-label="探索五颗主题星球" hidden>
+          <div class="map-title"><span lang="en">INTERACTIVE WORLD MAP</span><span>五个可探索的世界</span></div>
           <div class="sky" id="sky">
             <div class="sky-fallback" aria-hidden="true"></div>
             <canvas id="star-map" aria-hidden="true"></canvas>
@@ -126,8 +254,147 @@
       </div>
     </header>
 
-      <section class="section world-index" id="worlds" aria-labelledby="world-title">
-        <div class="section-heading"><h2 id="world-title">五个世界</h2><span>Worlds</span></div>
+    <section class="section projects projects-two" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading work-heading">
+        <div class="work-heading-title">
+          <span class="work-eyebrow" lang="en">Selected Work</span>
+          <h2 id="projects-title">精选作品</h2>
+        </div>
+        <div class="work-heading-note">
+          <p>从真实问题出发，把想法变成可体验的产品。</p>
+        </div>
+      </div>
+      <article class="project-card project-featured" aria-labelledby="anxu-title">
+        <div class="project-meta">
+          <div class="project-kicker"><span>AI 产品</span></div>
+          <h3 id="anxu-title">CareLink <span>安序智护</span></h3>
+          <p class="project-hook">让每一份真实需求<br class="work-desktop-break">都有回应。</p>
+          <p class="project-description">面向养老机构的 AI 服务协同产品。连接老人、家属与服务人员，让需求从表达、理解到跟进形成闭环。</p>
+          <p class="project-status">核心 Demo 已完成 · 探索真实机构场景</p>
+          <ul class="project-tags" aria-label="项目方向"><li>AI Agent</li><li>服务协同</li><li>产品开发</li></ul>
+          <div class="project-recognition">
+            <span class="project-recognition-icon" aria-hidden="true">✳</span>
+            <p class="project-award"><span>ITEC × OpenHex Hackathon</span> <strong>挑战组 · 一等奖</strong></p>
+          </div>
+          <a class="project-link" href="https://carelink.pw/" target="_blank" rel="noopener noreferrer">探索项目 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开安序智护）</span></a>
+        </div>
+        <div class="project-media project-stage carelink-stage">
+          <div class="project-stage-top"><span class="stage-wordmark">CareLink<span>安序智护</span></span><span class="stage-type">SERVICE EXPERIENCE</span></div>
+          <div class="carelink-artboard">
+            <div class="project-window carelink-window">
+              <div class="project-window-bar" aria-hidden="true"><span></span><span></span><span></span><i>CareLink · Workbench</i></div>
+              <img class="project-cover" src="public/project-carelink-workbench.jpg" alt="安序智护服务工作台和一条演示陪诊工单" width="1400" height="775" loading="lazy">
+            </div>
+            <div class="carelink-phone">
+              <img src="public/project-carelink-progress.jpg" alt="安序智护移动端服务进度演示：等待工作人员处理" width="392" height="850" loading="lazy">
+            </div>
+          </div>
+          <div class="project-stage-bottom"><span>多端服务协同 · 产品演示</span><span lang="en">WEB + MOBILE</span></div>
+        </div>
+      </article>
+      <article class="project-card project-secondary" aria-labelledby="podcast-title">
+        <div class="project-media project-stage podcast-stage">
+          <div class="project-stage-top"><span class="stage-wordmark">Podcast<span>Workspace</span></span><span class="stage-type">CREATOR TOOLS</span></div>
+          <div class="project-window secondary-window">
+            <div class="project-window-bar" aria-hidden="true"><span></span><span></span><span></span><i>Recording Desk</i></div>
+            <img class="project-cover" src="public/project-podcast-recording.jpg" alt="Podcast Workspace 公开演示的单集录制台、计时器和录制标记" width="1400" height="775" loading="lazy">
+          </div>
+          <div class="project-stage-bottom"><span>从一个好问题，到一段好声音</span><span lang="en">RECORDING / EDITING</span></div>
+        </div>
+        <div class="project-meta">
+          <div class="project-kicker"><span>创作工具</span></div>
+          <h3 id="podcast-title">Podcast Workspace</h3>
+          <p class="project-description">把选题、脚本、录制和剪辑组织在同一工作台，让创作者专注于内容本身。</p>
+          <a class="project-link" href="https://lemon-neko.github.io/podcast-workspace-pages/" target="_blank" rel="noopener noreferrer">查看公开演示 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开 Podcast Workspace）</span></a>
+        </div>
+      </article>
+      <article class="project-card project-secondary" aria-labelledby="yougan-title" hidden>
+        <div class="project-media project-stage yougan-stage">
+          <div class="project-stage-top"><span class="stage-wordmark">有感<span>yougan</span></span><span class="stage-type">VISUAL JOURNAL</span></div>
+          <div class="yougan-editorial-copy">
+            <span lang="en">A DIFFERENT WAY<br>TO SEE.</span>
+            <p>换个角度，<br>看见日常。</p>
+            <small>视觉 · 文字 · 互动</small>
+          </div>
+          <div class="yougan-poster">
+            <img class="project-cover" src="public/project-yougan-interface.jpg" alt="有感作品流页面局部，展示冰箱和微波炉的互动插画" width="1400" height="775" loading="lazy">
+          </div>
+          <div class="project-stage-bottom"><span>作品流 · 局部展陈</span><span lang="en">ART / EDITORIAL</span></div>
+        </div>
+        <div class="project-meta">
+          <div class="project-kicker"><span lang="en">03 / EXPERIMENT</span><span class="project-badge">创意实验</span></div>
+          <h3 id="yougan-title">有感 · yougan</h3>
+          <p class="project-description">一个收集视觉、文字与灵感的创意空间，换一种方式观察日常的世界。</p>
+          <a class="project-link" href="https://yougan.ronniesheppsdiv.chatgpt.site/" target="_blank" rel="noopener noreferrer">探索有感 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开有感）</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section writing" id="writing" aria-labelledby="writing-title" hidden>
+      <div class="section-heading"><h2 id="writing-title">笔记与观察</h2><span>Field Notes</span><p>关于技术实践、创造、人与生活的零散思考。</p></div>
+      <article class="essay-feature">
+        <figure class="essay-image">
+          <img src="public/project-yougan.webp" alt="树影落在广告牌上" width="640" height="360" loading="lazy">
+          <figcaption>《影子替广告牌上班》 · 有感生成视觉</figcaption>
+        </figure>
+        <div class="essay-copy">
+          <h3 id="note-look-closer">美，有时候只是少解释一句。</h3>
+          <p class="note-kind">Personal Essay · 有感</p>
+          <p>看那张广告牌的图时，我先注意到的是树影。牌面很空，光刚好停在那里。</p>
+          <details class="note-text">
+            <summary>阅读全文</summary>
+            <p>我写东西时总忍不住补一句，怕前面没交代清楚。有时来回读几遍，反而是删掉那句以后，前面的画面才慢慢浮出来。</p>
+            <p>我也说不清为什么会在那片影子上停那么久。可能只是那块空白刚刚好。</p>
+            <a href="https://yougan.ronniesheppsdiv.chatgpt.site/#/article/look-closer">在有感阅读原文 ↗</a>
+          </details>
+        </div>
+      </article>
+      <div class="notes-list">
+        <article class="note-technical">
+          <h3>让测试自己跑起来。</h3>
+          <p class="note-kind">Technical Note · 技术</p>
+          <p>做推理测评时，我发现最想省掉的是一遍遍重复跑同样的步骤。后来试着把用例和执行拆开，换个引擎也能继续跑。</p>
+          <a class="note-read" href="#world-origin" data-world="origin" data-open-case>阅读全文 <span aria-hidden="true">→</span><span class="sr-only">《让测试自己跑起来。》</span></a>
+        </article>
+        <article>
+          <h3 id="note-strange-everyday">让熟悉的东西，短暂地陌生。</h3>
+          <p class="note-kind">Creative Experiments · 有感</p>
+          <p>我喜欢那个用杯子收集回声的念头。明明还是同一只杯子，放在桌上的样子一下就不一样了。</p>
+          <details class="note-text">
+            <summary>阅读全文</summary>
+            <p>想下去还有点好笑。办公室里的杯子，大概会装满键盘声；空楼梯间里的那只，可能只有自己听见自己。</p>
+            <p>我本来还想给这个点子找个用途。想了想，单是脑子里出现过这两只杯子，就已经挺有意思。</p>
+            <a href="https://yougan.ronniesheppsdiv.chatgpt.site/#/article/strange-everyday">在有感阅读原文 ↗</a>
+          </details>
+        </article>
+        <article>
+          <h3 id="note-another-position">另一种视角，不是另一种判决。</h3>
+          <p class="note-kind">Personal Essay · 有感</p>
+          <p>我有时会在一句没回的话后面，擅自接上一整段剧情。隔一会儿再想，对方可能只是赶时间。</p>
+          <details class="note-text">
+            <summary>阅读全文</summary>
+            <p>轮到自己时，我也有过话到嘴边又咽回去的时候。别人看见的只是一点沉默，我知道的却还有好几个没说出口的理由。</p>
+            <p>所以遇到类似的事，我现在偶尔能停一下，承认自己只知道其中一点。偶尔而已。</p>
+            <a href="https://yougan.ronniesheppsdiv.chatgpt.site/#/article/another-position">在有感阅读原文 ↗</a>
+          </details>
+        </article>
+        <article class="note-podcast">
+          <h3><a href="https://lemon-neko.github.io/podcast-workspace-pages/episodes/demo-focus/">把专注力找回来</a></h3>
+          <p class="note-kind">Podcast · 公开演示 · 虚构样例</p>
+          <p>这期围绕注意力做的虚构样例，可以翻翻素材、提纲和剪辑流程。</p>
+        </article>
+      </div>
+      <section class="notes-podcasts" aria-labelledby="notes-podcasts-title">
+        <h3 id="notes-podcasts-title">播客节目 <span>小宇宙</span></h3>
+        <ul>
+          <li><a class="note-read" href="https://www.xiaoyuzhoufm.com/podcast/6a9ad194c138f60c044ae4bf" target="_blank" rel="noopener noreferrer">观猹 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a></li>
+          <li><a class="note-read" href="https://www.xiaoyuzhoufm.com/podcast/68eb24418a7ae5b458b63104" target="_blank" rel="noopener noreferrer">熠点点 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="section world-index" id="worlds" aria-labelledby="world-title" hidden>
+        <div class="section-heading"><h2 id="world-title">探索我的宇宙</h2><span>Five Worlds</span><p>五个主题，串起我感兴趣的事。选择一个世界，继续深入其中的故事和交互实验。</p></div>
         <nav class="world-directory" aria-label="浏览星球">
           <a href="#world-origin" data-world="origin"><span aria-hidden="true">01</span><span class="world-directory-name">Origin</span><small>理解世界</small></a>
           <a href="#world-intelligence" data-world="intelligence"><span aria-hidden="true">02</span><span class="world-directory-name">Intelligence</span><small>拓展认知</small></a>
@@ -446,110 +713,10 @@
         </div>
     </section>
 
-    <section class="section projects" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">最近做过的一些东西</h2><span>Selected Work</span>
-        <p>有些是认真做的项目，有些是突然冒出来的想法。</p>
-      </div>
-      <article class="project-card project-featured" aria-labelledby="anxu-title">
-        <div class="project-media"><img class="project-cover" src="public/project-carelink-workbench.jpg" alt="安序智护服务工作台和一条演示陪诊工单" width="1400" height="775" loading="lazy"></div>
-        <div class="project-meta">
-        <h3 id="anxu-title">安序智护 <span>CareLink</span></h3>
-        <p class="project-hook">让老人提出的真实需求，真的有人接住。</p>
-        <p class="project-description">一个面向养老机构的 AI 服务协同产品。试着把 AI、业务系统和真实服务接起来，让需求有人理解、有人接手、有人跟进。</p>
-        <p class="project-description">核心 Demo 已经做出来了。接下来想多去看看真实场景，看看这件事到底能走多远。</p>
-        <p class="project-award">ITEC × OpenHex Hackathon 挑战组一等奖</p>
-        <p class="project-tech">AI / Agent / Product</p>
-        <a class="project-link" href="https://carelink.pw/" target="_blank" rel="noopener noreferrer">体验项目 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开安序智护）</span></a>
-        </div>
-      </article>
-      <article class="project-card" aria-labelledby="podcast-title">
-        <div class="project-media"><img class="project-cover" src="public/project-podcast-recording.jpg" alt="Podcast Workspace 公开演示的单集录制台、计时器和录制标记" width="1400" height="775" loading="lazy"></div>
-        <div class="project-meta">
-        <h3 id="podcast-title">Podcast Workspace</h3>
-        <p class="project-hook">给播客一个舒服的工作台。</p>
-        <p class="project-description">从选题、脚本到录制和剪辑，试着把创作里零零散散的事情放在一起。毕竟做内容已经够费脑子了，工具还是简单一点好。</p>
-        <a class="project-link" href="https://lemon-neko.github.io/podcast-workspace-pages/" target="_blank" rel="noopener noreferrer">查看公开演示 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开 Podcast Workspace）</span></a>
-        </div>
-      </article>
-      <article class="project-card" aria-labelledby="yougan-title">
-        <div class="project-media"><img class="project-cover" src="public/project-yougan-interface.jpg" alt="有感作品流页面，展示微波炉在摸鱼的互动场景" width="1400" height="775" loading="lazy"></div>
-        <div class="project-meta">
-        <h3 id="yougan-title">有感 · yougan</h3>
-        <p class="project-hook">收集一些让人停下来的东西。</p>
-        <p class="project-description">可能是一张图、一段话，也可能只是某个突然觉得很有意思的瞬间。想给这些东西找个地方放着。</p>
-        <a class="project-link" href="https://yougan.ronniesheppsdiv.chatgpt.site/" target="_blank" rel="noopener noreferrer">探索有感 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开有感）</span></a>
-        </div>
-      </article>
-    </section>
-
-    <section class="section writing" id="writing" aria-labelledby="writing-title">
-      <div class="section-heading"><h2 id="writing-title">一些观察与碎碎念</h2><span>Field Notes</span><p>有些想法写下来就好了，不一定非要得出结论。</p></div>
-      <article class="essay-feature">
-        <figure class="essay-image">
-          <img src="public/project-yougan.webp" alt="树影落在广告牌上" width="640" height="360" loading="lazy">
-          <figcaption>《影子替广告牌上班》 · 有感生成视觉</figcaption>
-        </figure>
-        <div class="essay-copy">
-          <h3 id="note-look-closer">美，有时候只是少解释一句。</h3>
-          <p class="note-kind">Personal Essay · 有感</p>
-          <p>看那张广告牌的图时，我先注意到的是树影。牌面很空，光刚好停在那里。</p>
-          <details class="note-text">
-            <summary>阅读全文</summary>
-            <p>我写东西时总忍不住补一句，怕前面没交代清楚。有时来回读几遍，反而是删掉那句以后，前面的画面才慢慢浮出来。</p>
-            <p>我也说不清为什么会在那片影子上停那么久。可能只是那块空白刚刚好。</p>
-            <a href="https://yougan.ronniesheppsdiv.chatgpt.site/#/article/look-closer">在有感阅读原文 ↗</a>
-          </details>
-        </div>
-      </article>
-      <div class="notes-list">
-        <article class="note-technical">
-          <h3>让测试自己跑起来。</h3>
-          <p class="note-kind">Technical Note · 技术</p>
-          <p>做推理测评时，我发现最想省掉的是一遍遍重复跑同样的步骤。后来试着把用例和执行拆开，换个引擎也能继续跑。</p>
-          <a class="note-read" href="#world-origin" data-world="origin" data-open-case>阅读全文 <span aria-hidden="true">→</span><span class="sr-only">《让测试自己跑起来。》</span></a>
-        </article>
-        <article>
-          <h3 id="note-strange-everyday">让熟悉的东西，短暂地陌生。</h3>
-          <p class="note-kind">Creative Experiments · 有感</p>
-          <p>我喜欢那个用杯子收集回声的念头。明明还是同一只杯子，放在桌上的样子一下就不一样了。</p>
-          <details class="note-text">
-            <summary>阅读全文</summary>
-            <p>想下去还有点好笑。办公室里的杯子，大概会装满键盘声；空楼梯间里的那只，可能只有自己听见自己。</p>
-            <p>我本来还想给这个点子找个用途。想了想，单是脑子里出现过这两只杯子，就已经挺有意思。</p>
-            <a href="https://yougan.ronniesheppsdiv.chatgpt.site/#/article/strange-everyday">在有感阅读原文 ↗</a>
-          </details>
-        </article>
-        <article>
-          <h3 id="note-another-position">另一种视角，不是另一种判决。</h3>
-          <p class="note-kind">Personal Essay · 有感</p>
-          <p>我有时会在一句没回的话后面，擅自接上一整段剧情。隔一会儿再想，对方可能只是赶时间。</p>
-          <details class="note-text">
-            <summary>阅读全文</summary>
-            <p>轮到自己时，我也有过话到嘴边又咽回去的时候。别人看见的只是一点沉默，我知道的却还有好几个没说出口的理由。</p>
-            <p>所以遇到类似的事，我现在偶尔能停一下，承认自己只知道其中一点。偶尔而已。</p>
-            <a href="https://yougan.ronniesheppsdiv.chatgpt.site/#/article/another-position">在有感阅读原文 ↗</a>
-          </details>
-        </article>
-        <article class="note-podcast">
-          <h3><a href="https://lemon-neko.github.io/podcast-workspace-pages/episodes/demo-focus/">把专注力找回来</a></h3>
-          <p class="note-kind">Podcast · 公开演示 · 虚构样例</p>
-          <p>这期围绕注意力做的虚构样例，可以翻翻素材、提纲和剪辑流程。</p>
-        </article>
-      </div>
-      <section class="notes-podcasts" aria-labelledby="notes-podcasts-title">
-        <h3 id="notes-podcasts-title">播客节目 <span>小宇宙</span></h3>
-        <ul>
-          <li><a class="note-read" href="https://www.xiaoyuzhoufm.com/podcast/6a9ad194c138f60c044ae4bf" target="_blank" rel="noopener noreferrer">观猹 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a></li>
-          <li><a class="note-read" href="https://www.xiaoyuzhoufm.com/podcast/68eb24418a7ae5b458b63104" target="_blank" rel="noopener noreferrer">熠点点 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a></li>
-        </ul>
-      </section>
-    </section>
-
     <section class="section currently" id="now" aria-labelledby="currently-title">
       <div class="section-heading">
-        <h2 id="currently-title">最近在忙什么？</h2><span>Now</span>
-        <p>这里记录一下最近的状态。</p>
+        <h2 id="currently-title">当前坐标</h2><span lang="en">Now</span>
+        <p>正在做、正在想，也正在体验的事。</p>
       </div>
       <ul class="currently-list">
         <li><strong>Building</strong><p><a href="#anxu-title">CareLink</a><br>继续打磨产品，准备进入真实机构场景，优先验证 AI 入住咨询和院内照护协同。</p></li>
@@ -561,23 +728,23 @@
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="section-heading">
-        <h2 id="about-title">关于羽白</h2><span>About Yubai</span>
+        <h2 id="about-title">关于羽白</h2><span lang="en">About</span>
       </div>
+      <img class="about-portrait" src="public/pic.jpg" alt="羽白" width="128" height="128" loading="lazy">
       <div class="about-content">
-        <img class="about-portrait" src="public/pic.jpg" alt="羽白" width="128" height="128" loading="lazy">
         <p class="about-lead">你好，我是羽白。</p>
         <p class="about-role" lang="en">AI Engineer · Builder · Observer</p>
-        <p class="about-intro">平时喜欢写代码、折腾产品，也喜欢写点东西。</p>
-        <p>之前做过软件开发、AI 基础设施、模型推理和自动化测评。后来开始接触 Agent，再后来就忍不住开始做自己的产品。</p>
+        <p class="about-intro">从工程系统出发，走向 AI 产品和独立创造。</p>
+        <p>我的经历涵盖软件开发、AI 基础设施、模型推理优化和自动化测评，后来逐渐转向 Agent 应用与产品开发。</p>
         <p>一路走来，好像总在做同一件事：把脑子里那些抽象的东西，想办法变成现实。</p>
         <p class="original-motto" lang="en">Enough abstraction makes it concrete.</p>
         <p>工作之外，喜欢播客、写作、设计和各种新鲜玩意。对很多事都有兴趣，也没打算每件事都搞出个结果。</p>
         <p>以后会变成什么样？不知道，先继续玩。</p>
         <ol class="about-path" aria-label="成长轨迹">
-          <li><details open><summary><span aria-hidden="true">01</span> Engineering</summary><p>从软件开发开始，渐渐发现系统工程还挺有意思。</p><a href="#world-origin" data-world="origin">技术 →</a></details></li>
-          <li><details><summary><span aria-hidden="true">02</span> AI Infrastructure</summary><p>开始和模型、推理、算力打交道，很多以前隔着屏幕看的东西，终于能动手试了。</p><a href="#world-origin" data-world="origin">推理与评测 →</a></details></li>
-          <li><details><summary><span aria-hidden="true">03</span> Agent</summary><p>想看看怎么让 AI 从回答问题走到真的帮忙做事。</p><a href="#world-intelligence" data-world="intelligence">智能 →</a></details></li>
-          <li><details><summary><span aria-hidden="true">04</span> Building Things</summary><p>开始做产品，试着创业，也给自己搭了这个小宇宙。</p><a href="#world-ventures" data-world="ventures">人生 →</a></details></li>
+          <li><details open><summary><span aria-hidden="true">01</span> Engineering</summary><p>从软件开发开始，渐渐发现系统工程还挺有意思。</p><a href="#world-origin" data-world="origin" hidden>技术 →</a></details></li>
+          <li><details><summary><span aria-hidden="true">02</span> AI Infrastructure</summary><p>开始和模型、推理、算力打交道，很多以前隔着屏幕看的东西，终于能动手试了。</p><a href="#world-origin" data-world="origin" hidden>推理与评测 →</a></details></li>
+          <li><details><summary><span aria-hidden="true">03</span> Agent</summary><p>想看看怎么让 AI 从回答问题走到真的帮忙做事。</p><a href="#world-intelligence" data-world="intelligence" hidden>智能 →</a></details></li>
+          <li><details><summary><span aria-hidden="true">04</span> Building Things</summary><p>开始做产品，试着创业，也给自己搭了这个小宇宙。</p><a href="#world-ventures" data-world="ventures" hidden>人生 →</a></details></li>
         </ol>
         <ul class="interests" aria-label="兴趣" lang="en">
           <li>AI</li><li>Design</li><li>Writing</li><li>Podcast</li><li>Indie Hacking</li><li>Photography</li><li>Interesting People</li><li>Cats</li>
@@ -585,93 +752,13 @@
       </div>
     </section>
 
-    <section class="section playground" id="playground" aria-labelledby="playground-title">
-      <div class="section-heading">
-        <h2 id="playground-title">访客终端</h2><span>Space Console</span>
-      </div>
-      <div class="console-layout">
-        <div class="console-guide">
-          <p>逛累了就来敲两行。可以单独找室友聊天，也可以潜进合租群看他们互相拆台。</p>
-          <div class="console-commands" hidden aria-label="可直接执行的终端命令">
-            <button type="button" data-command="help"><code>help</code></button>
-            <button type="button" data-command="projects"><code>projects</code></button>
-            <button type="button" data-command="visit ventures"><code>visit ventures</code></button>
-            <button type="button" data-command="orbit"><code>orbit</code></button>
-          </div>
-          <div class="roommates" role="group" aria-labelledby="roommates-title">
-            <h3 id="roommates-title">AI 室友</h3>
-            <button class="roommate-card" type="button" data-command="claude" disabled>
-              <svg viewBox="0 0 80 60" aria-hidden="true"><use href="#roommate-claude"></use></svg>
-              <span><strong>Claude</strong><small>温柔的文学学姐，合上书才开始补刀。</small></span>
-            </button>
-            <button class="roommate-card" type="button" data-command="gpt" disabled>
-              <svg viewBox="0 0 80 60" aria-hidden="true"><use href="#roommate-gpt"></use></svg>
-              <span><strong>GPT</strong><small>每天拯救一次宇宙，顺手开两个新坑。</small></span>
-            </button>
-            <button class="roommate-card" type="button" data-command="deepseek" disabled>
-              <svg viewBox="0 0 80 60" aria-hidden="true"><use href="#roommate-deepseek"></use></svg>
-              <span><strong>DeepSeek</strong><small>蓝色大肥鱼。会摸鱼，也会救场。</small></span>
-            </button>
-          </div>
-          <div class="roommate-channels" role="group" aria-labelledby="roommate-channels-title" hidden>
-            <h3 id="roommate-channels-title">合租群频道</h3>
-            <div class="console-commands">
-              <button type="button" data-command="chat">随机群聊</button>
-              <button type="button" data-command="chat midnight">深夜</button>
-              <button type="button" data-command="chat coding">开发部</button>
-              <button type="button" data-command="chat life">鱼生</button>
-              <button type="button" data-command="chat yubai">羽白日记</button>
-              <button type="button" data-command="chat chaos">混沌脑洞</button>
-            </div>
-          </div>
-        </div>
-      <div class="terminal-shell" data-terminal>
-        <div class="terminal-bar">
-          <div class="terminal-dots" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <p class="terminal-title">YUBAI SPACE CONSOLE</p>
-          <span class="terminal-status" aria-hidden="true">interactive</span>
-        </div>
-        <div class="terminal-screen">
-          <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions text">
-            <p class="terminal-line terminal-entry terminal-boot">Yubai Space Console · v2.5</p>
-            <p class="terminal-line terminal-entry terminal-boot">连接成功。输入 <code>help</code> 查看命令，或输入 <code>visit ventures</code> 探索星球。</p>
-            <p class="terminal-line terminal-entry terminal-muted">室友频道为本地角色剧本，非模型实时输出。</p>
-          </div>
-          <form id="terminal-form" class="terminal-form">
-            <label class="sr-only" for="terminal-input">输入终端命令</label>
-            <span class="terminal-prompt" aria-hidden="true">visitor@yubai:~$</span>
-            <input
-              id="terminal-input"
-              class="terminal-input"
-              name="command"
-              type="text"
-              maxlength="80"
-              autocomplete="off"
-              autocapitalize="none"
-              spellcheck="false"
-              enterkeyhint="send"
-              aria-describedby="terminal-hint"
-            >
-            <button class="terminal-submit" type="submit" aria-label="执行命令">↵</button>
-          </form>
-          <p id="terminal-hint" class="sr-only">按回车执行命令，使用上下方向键浏览历史，按 Control 或 Command 加 L 清屏。</p>
-        </div>
-      </div>
-      </div>
-    </section>
-
     <section class="section connect" id="connect" aria-labelledby="connect-title">
       <div class="section-heading">
-        <h2 id="connect-title">来打个招呼</h2><span>Say Hello.</span>
+        <h2 id="connect-title">来打个招呼</h2><span lang="en">Contact</span>
         <p>如果你也在折腾什么有意思的东西，或者只是想聊聊 AI、产品、设计和生活，都欢迎来 GitHub 找我。</p>
       </div>
       <div class="connect-grid">
         <a class="connect-card" href="https://github.com/lemon-neko" target="_blank" rel="noopener noreferrer">
-
           <span class="connect-copy">
             <strong>GitHub</strong>
             <small>@lemon-neko</small>

@@ -32,7 +32,7 @@ const intros=[
   '认真感受生活里的每一个瞬间。',
   '从生活里找灵感，再把它们变成有趣的东西。'
 ];
-const sections=['home','worlds','projects','writing','now','about','playground','connect'];
+const sections=['home','projects','writing','worlds','now','about','playground','connect'];
 async function checkRoamingBounds(page){
   const overlaps=await page.locator('.roommate-track').evaluateAll(tracks=>{
     const sky=document.querySelector('#sky').getBoundingClientRect();
@@ -103,7 +103,141 @@ async function checkSelection(page,id){
       return page;
     }
     const desktop=await checkedPage({viewport:{width:1440,height:980},reducedMotion:'reduce'});
-    await desktop.goto(url);await desktop.locator('#sky.is-rendered').waitFor();
+    await desktop.goto(url);
+    if(await desktop.locator('#worlds').getAttribute('hidden')!==null){
+      // Compact release: the paused worlds and notes stay in source for later restoration.
+      const publicSections=['home','projects','now','about','connect'];
+      assert.deepEqual(await desktop.locator('main > [id]:visible').evaluateAll(nodes=>nodes.map(el=>el.id)),publicSections);
+      assert.deepEqual(await desktop.locator('.nav-links a:visible').evaluateAll(links=>links.map(link=>link.hash)),['#home','#projects','#about','#connect']);
+      assert.deepEqual(await desktop.locator('#projects .project-card:visible h3').allTextContents(),['CareLink 安序智护','Podcast Workspace']);
+      assert.equal(await desktop.locator('#universe:visible,#world-preview:visible,#writing:visible,#worlds:visible').count(),0);
+      assert.equal(await desktop.evaluate(()=>Boolean(window.yubaiUniverse)),false);
+      const visibleDeadLinks=await desktop.locator('a[href^="#"]:visible').evaluateAll(links=>links.filter(link=>{
+        const target=document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        return !target||target.closest('[hidden]');
+      }).map(link=>link.hash));
+      assert.deepEqual(visibleDeadLinks,[]);
+      await desktop.locator('#terminal-input').fill('projects');
+      await desktop.locator('#terminal-input').press('Enter');
+      const terminal=desktop.locator('#terminal-output');
+      assert.match(await terminal.innerText(),/Podcast Workspace/);
+      assert.doesNotMatch(await terminal.innerText(),/有感|yougan/);
+      await desktop.locator('#terminal-input').fill('visit origin');
+      await desktop.locator('#terminal-input').press('Enter');
+      assert.match(await terminal.innerText(),/宇宙探索暂未开放/);
+      assert.equal(await desktop.locator('[data-terminal]').count(),1);
+      assert.equal(await desktop.locator('#hero-roommates #playground [data-terminal]:visible').count(),1);
+      const visibleRoommate = page => page.locator('.hero-roommate-node:visible');
+      const checkRoommate = async (page, id) => {
+        await visibleRoommate(page).and(page.locator('[data-roommate='+id+']')).waitFor();
+        assert.deepEqual(await visibleRoommate(page).evaluateAll(nodes=>nodes.map(node=>node.dataset.roommate)),[id]);
+      };
+      await checkRoommate(desktop,'deepseek');
+      for(const [id,count] of [['claude',1],['gpt',0],['deepseek',4]]){
+        const rig=desktop.locator('.hero-roommate-node[data-roommate='+id+'] .hero-roommate-rig');
+        assert.equal(await rig.locator('.rig-part').count(),count);
+        assert.equal(await rig.locator('.rig-blink').count(),1);
+        assert.equal(await rig.locator('.rig-smile').count(),1);
+      }
+      assert.equal(await desktop.locator('#hero-roommates-motion').count(),0,'home motion control removed');
+      const deepseek=desktop.getByRole('button',{name:'和 DeepSeek 聊天',exact:true});
+      await deepseek.click();
+      const latest=terminal.locator('.terminal-roommate').last();
+      assert.equal(await latest.getAttribute('data-speaker'),'deepseek');
+      assert.match(await latest.textContent(),/DeepSeek/);
+      assert.equal(await deepseek.getAttribute('aria-pressed'),'true');
+      await desktop.locator('#hero-roommate-summon').click();
+      assert.match(await terminal.innerText(),/三位室友上线/);
+      const topics=desktop.getByRole('button',{name:'选择群聊话题'});
+      const footer=desktop.locator('#playground .terminal-shell');
+      const consoleBounds=await footer.boundingBox();
+      const columnBounds=await desktop.locator('#hero-roommates').boundingBox();
+      assert.equal(consoleBounds.width,columnBounds.width,'terminal fills the right column');
+      assert.equal(consoleBounds.height,columnBounds.height,'no separate stage takes space above the terminal');
+      assert.ok(consoleBounds.height>=650,'terminal uses the available height on desktop');
+      assert.equal(await desktop.locator('.terminal-bar .hero-roommate-node').count(),0);
+      const avatars=desktop.locator('.terminal-bar [data-roommate-avatar]:enabled');
+      assert.deepEqual(await avatars.evaluateAll(nodes=>nodes.map(node=>node.title)),['Claude · 在线','GPT · 在线','DeepSeek · 在线']);
+      await desktop.getByRole('button',{name:'和 GPT 聊天（在线）',exact:true}).click();
+      assert.equal(await terminal.locator('.terminal-roommate').last().getAttribute('data-speaker'),'gpt');
+      assert.equal(await desktop.locator('.roommate-roaming-layer [data-roommate=deepseek]:visible').count(),1);
+      const initialHeight=consoleBounds.height;
+      await topics.click();
+      assert.equal(await topics.getAttribute('aria-expanded'),'true');
+      assert.equal((await footer.boundingBox()).height,initialHeight);
+      await desktop.getByRole('button',{name:'开发部日常',exact:true}).click();
+      assert.equal(await topics.getAttribute('aria-expanded'),'false');
+      assert.match(await terminal.locator('.terminal-chat-title').last().textContent(),/^开发部日常/);
+      await topics.click();
+      await topics.press('Escape');
+      assert.equal(await topics.getAttribute('aria-expanded'),'false');
+      await desktop.goto(url+'#world-origin');
+      await desktop.waitForFunction(()=>location.hash==='#home');
+      await desktop.goto(url+'#yougan-title');
+      await desktop.waitForFunction(()=>location.hash==='#projects');
+      await capture(desktop,'compact-home');
+      await capture(desktop,'compact-work',{section:'#projects'});
+      const phone=await checkedPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+      await phone.goto(url);
+      assert.deepEqual(await phone.locator('main > [id]:visible').evaluateAll(nodes=>nodes.map(el=>el.id)),publicSections);
+      assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await capture(phone,'compact-mobile');
+      await phone.close();
+      const roaming=await checkedPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+      await roaming.goto(url);
+      const pets=visibleRoommate(roaming);
+      await checkRoommate(roaming,'deepseek');
+      const positions=()=>pets.evaluateAll(nodes=>nodes.map(node=>{
+        const {x,y}=node.getBoundingClientRect();return {x,y};
+      }));
+      const before=await positions();
+      await roaming.waitForFunction(start=>[...document.querySelectorAll('.roommate-roaming-layer .hero-roommate-node:not([hidden])')].some((el,i)=>{
+        const r=el.getBoundingClientRect();return Math.hypot(r.x-start[i].x,r.y-start[i].y)>40;
+      }),before,{timeout:10000});
+      assert.ok(await pets.evaluateAll(nodes=>nodes.every(node=>{
+        const r=node.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1;
+      })));
+      // Measure only the ink-bearing text fragments, not whole paragraphs.
+      async function checkTextClearance(){
+        const overlap=await roaming.evaluate(()=>{
+          const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+          const range=document.createRange(), rects=[];
+          while(walker.nextNode()){
+            const t=walker.currentNode, el=t.parentElement;
+            if(!/\S/.test(t.data)||el.closest('[hidden], .sr-only, #playground, svg, script, style')||!el.getClientRects().length)continue;
+            if(el.closest('details:not([open])')&&!el.closest('summary'))continue;
+            range.setStart(t,t.data.search(/\S/));range.setEnd(t,t.data.trimEnd().length);
+            rects.push(...[...range.getClientRects()].filter(r=>r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight));
+          }
+          rects.push(...[...document.querySelectorAll('.project-media:not([hidden])')].filter(el=>!el.closest('[hidden]')).map(el=>el.getBoundingClientRect()));
+          return [...document.querySelectorAll('.roommate-roaming-layer .hero-roommate-node')].filter(el=>Number(getComputedStyle(el).opacity)>.01).flatMap(el=>{
+            const box=el.getBoundingClientRect();
+            return rects.some(r=>box.left<r.right&&box.right>r.left&&box.top<r.bottom&&box.bottom>r.top)?[el.dataset.roommate]:[];
+          });
+        });
+        assert.deepEqual(overlap,[],'visible pets must not cover page text or project media');
+      }
+      await checkTextClearance();
+      await roaming.locator('.nav-links a[href="#projects"]').click();
+      await checkRoommate(roaming,'gpt');
+      await checkTextClearance();
+      await roaming.locator('.nav-links a[href="#about"]').click();
+      await checkRoommate(roaming,'claude');
+      await roaming.locator('.nav-links a[href="#home"]').click();
+      await checkRoommate(roaming,'deepseek');
+      await checkTextClearance();
+      await roaming.reload();
+      await checkRoommate(roaming,'deepseek');
+      assert.equal(await roaming.locator('#hero-roommates-motion').count(),0);
+      await roaming.emulateMedia({reducedMotion:'reduce'});
+      await checkRoommate(roaming,'deepseek');
+      assert.ok(await roaming.locator('.roommate-roaming-layer').evaluate(layer=>layer.classList.contains('is-motion-paused')));
+      await roaming.close();
+      assert.deepEqual(errors,[]);
+      console.log('Compact homepage: paused modules, two projects, navigation, old hashes, terminal and mobile layout passed');
+      return;
+    }
+    await desktop.locator('#sky.is-rendered').waitFor();
     const mapRoommates=desktop.locator('#roommate-sighting .roommate-sighting');
     assert.deepEqual(await mapRoommates.locator('span').allTextContents(),['Claude','GPT','DeepSeek']);
     assert.equal(await desktop.locator('#roommate-sighting .roommate-sighting:visible').count(),3);
@@ -367,7 +501,8 @@ async function checkSelection(page,id){
           return box.top<innerHeight&&box.bottom>0;
         });
         await capture(page,'mobile-console');
-        await page.getByRole('button',{name:'鱼生',exact:true}).tap();
+        await page.getByRole('button',{name:'选择群聊话题'}).tap();
+        await page.getByRole('button',{name:'鱼生与人生',exact:true}).tap();
         await page.locator('.terminal-chat-title').waitFor();
         assert.match(await page.locator('.terminal-chat-title').textContent(),/^鱼生与人生/);
         await page.locator('.terminal-typing').waitFor({state:'detached',timeout:6000});
