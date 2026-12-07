@@ -109,7 +109,7 @@ async function checkSelection(page,id){
       const publicSections=['home','projects','now','about','connect'];
       assert.deepEqual(await desktop.locator('main > [id]:visible').evaluateAll(nodes=>nodes.map(el=>el.id)),publicSections);
       assert.deepEqual(await desktop.locator('.nav-links a:visible').evaluateAll(links=>links.map(link=>link.hash)),['#home','#projects','#about','#connect']);
-      assert.deepEqual(await desktop.locator('#projects .project-card:visible h3').allTextContents(),['CareLink 安序智护','Podcast Workspace']);
+      assert.deepEqual(await desktop.locator('#projects .project-card:visible h3').allTextContents(),['CareLink 安序智护','Podcast Workspace','Agent Stack Atlas']);
       assert.equal(await desktop.locator('#universe:visible,#world-preview:visible,#writing:visible,#worlds:visible').count(),0);
       assert.equal(await desktop.evaluate(()=>Boolean(window.yubaiUniverse)),false);
       const visibleDeadLinks=await desktop.locator('a[href^="#"]:visible').evaluateAll(links=>links.filter(link=>{
@@ -121,6 +121,7 @@ async function checkSelection(page,id){
       await desktop.locator('#terminal-input').press('Enter');
       const terminal=desktop.locator('#terminal-output');
       assert.match(await terminal.innerText(),/Podcast Workspace/);
+      assert.equal(await terminal.getByRole('link',{name:/探索架构图谱 — Agent Stack Atlas/}).getAttribute('href'),'https://lemon-neko.github.io/agent-stack-atlas/#stack-map');
       assert.doesNotMatch(await terminal.innerText(),/有感|yougan/);
       await desktop.locator('#terminal-input').fill('visit origin');
       await desktop.locator('#terminal-input').press('Enter');
@@ -234,7 +235,7 @@ async function checkSelection(page,id){
       assert.ok(await roaming.locator('.roommate-roaming-layer').evaluate(layer=>layer.classList.contains('is-motion-paused')));
       await roaming.close();
       assert.deepEqual(errors,[]);
-      console.log('Compact homepage: paused modules, two projects, navigation, old hashes, terminal and mobile layout passed');
+      console.log('Compact homepage: paused modules, three projects, navigation, old hashes, terminal and mobile layout passed');
       return;
     }
     await desktop.locator('#sky.is-rendered').waitFor();
@@ -320,9 +321,9 @@ async function checkSelection(page,id){
     await desktop.locator('#projects').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
     await checkFocus(desktop,'origin');
     assert.ok(await desktop.locator('#world-playground').isVisible());
-    assert.equal(await desktop.locator('#projects .project-card').count(),3);
+    assert.equal(await desktop.locator('#projects .project-card').count(),4);
     assert.deepEqual(await desktop.locator('#projects .project-cover').evaluateAll(images=>images.map(img=>img.getAttribute('src'))),[
-      'public/project-carelink-workbench.jpg','public/project-podcast-recording.jpg','public/project-yougan-interface.jpg'
+      'public/project-carelink-workbench.jpg','public/project-podcast-recording.jpg','public/project-atlas-explorer.webp','public/project-yougan-interface.jpg'
     ]);
     assert.deepEqual(await desktop.locator('.currently-list strong').allTextContents(),['Building','Exploring','Creating','Life']);
     const podcasts=desktop.getByRole('region',{name:'播客节目 小宇宙'});

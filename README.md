@@ -14,7 +14,7 @@ python3 -m http.server --bind 127.0.0.1 8080
 
 ## 内容与交互
 
-V3.0 首屏优先呈现个人定位与作品入口，精选作品为 CareLink 与 Podcast Workspace，保留当前坐标、关于与访客终端。笔记、五个世界、交互星图及有感作品暂时下架，源内容与资源保留以便后续恢复；AI 室友从首页集合点出发，在整个视口内独立漫游（走路、跑步、跳跃、飞行及待机），避开导航、终端与可交互控件；使用原画分层关节实现步态、扇翼、抱书、招手、眨眼及表情。悬停及键盘聚焦时停下，召唤室友返回集合点，回复直接出现在访客终端；遵循系统减少动态效果设置。终端和导航不再公开下架内容的入口。视觉采用克制的墨色、暖白与香槟色强调，作品按案例展陈。
+V3.0 首屏优先呈现个人定位与作品入口，精选作品为 CareLink、Podcast Workspace 与 Agent Stack Atlas，保留当前坐标、关于与访客终端。笔记、五个世界、交互星图及有感作品暂时下架，源内容与资源保留以便后续恢复；AI 室友从首页集合点出发，在整个视口内独立漫游（走路、跑步、跳跃、飞行及待机），避开导航、终端与可交互控件；使用原画分层关节实现步态、扇翼、抱书、招手、眨眼及表情。悬停及键盘聚焦时停下，召唤室友返回集合点，回复直接出现在访客终端；遵循系统减少动态效果设置。终端和导航不再公开下架内容的入口。视觉采用克制的墨色、暖白与香槟色强调，作品按案例展陈。
 
 - 白羽星核与 技术、智能、人生、观察者、创意五座微缩世界。正文里的简介是预览、无障碍描述和自动探索的共同数据来源。「人生」保留 `ventures` 内部标识。可以点击模型或使用 HTML 星球链接在首屏聚焦。悬停和键盘聚焦会显示简介，点击后保留预览和 `#focus-ventures` 等定位链接。View Story 进入唯一的 Worlds 详情区，`#world-ventures` 等直达链接保留。Escape 或「返回星图」回到首屏。自动探索由访客开启，每 4.6 秒更新一次镜头与预览，主动操作、离开星图或切到后台时停止。五个详情采用不同的插图和排版，观察者的实拍照片支持轻微滚动视差，创意页有可用键盘或触控打开的小物件。
 - 作品、当前坐标、观察笔记、个人理念与 GitHub 均可直接访问。当前公开顺序为 Hero（含 Space Console） → Selected Work → Now → About → Connect；Field Notes 与 Worlds 暂时隐藏。Field Notes 收录有感公开目录中的编辑手记（可在本页展开全文）、播客工作台的公开虚构样例、一篇通用推理测评框架笔记和两个小宇宙节目链接。未添加未证实的发布日期、工作经历或联系渠道。
@@ -34,7 +34,7 @@ V3.0 首屏优先呈现个人定位与作品入口，精选作品为 CareLink �
 - `public/vendor/`：本地固定版本 Three.js 0.180.0 模块及 MIT 许可。
 - `public/universe-*.webp`：独立生成的深空远景和实时模型的静态回退渲染。远景由 ImageGen 生成，提示为「近黑靛色深空、细小银蓝星光、右上远处星系、右下蓝色地平线；左侧留空，无文字或前景对象」。
 - 观察者的实拍照片为 `public/observatory-dusk.webp`（[MAK](https://unsplash.com/photos/tree-shadows-cast-on-a-tiled-sidewalk-at-dusk-LfnG_9kXGIA)）和 `public/observatory-empty-chair.webp`（[Cam Ballard](https://unsplash.com/photos/empty-chair-and-table-with-dramatic-sunlight-shadows-Uoe9z4fA9Y8)），按 [Unsplash License](https://unsplash.com/license) 使用。有感配图保留其生成视觉标注。
-- `public/world-*.webp`：各星球的模型渲染。精选项目封面来自实际界面截图：CareLink 的服务工作台（本地陪诊演示）、Podcast Workspace 公开虚构单集的录制台、有感站点的作品流首页。手记与观察者仍使用有感的原始作品图。分享封面 `public/universe-share.jpg` 由站内远景和静态星图合成。
+- `public/world-*.webp`：各星球的模型渲染。精选项目封面来自实际界面截图：CareLink 的服务工作台（本地陪诊演示）、Podcast Workspace 公开虚构单集的录制台、Agent Stack Atlas 的模型部署模拟界面、有感站点的作品流首页。手记与观察者仍使用有感的原始作品图。分享封面 `public/universe-share.jpg` 由站内远景和静态星图合成。
 
 ## 验证
 
